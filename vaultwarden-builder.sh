@@ -24,7 +24,7 @@ log_error() {
 # Install dependencies
 log_info "Installing dependencies..."
 apt-get update
-apt-get install -y git curl gnupg ca-certificates apparmor build-essential patch psmisc python3
+apt-get install -y git curl gnupg ca-certificates apparmor build-essential patch psmisc python3 python3-yaml python3-jinja2
 install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/debian/gpg | gpg --batch --yes --dearmor -o /etc/apt/keyrings/docker.gpg
 chmod a+r /etc/apt/keyrings/docker.gpg
