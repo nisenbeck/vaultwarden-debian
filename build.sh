@@ -177,7 +177,9 @@ sed tmpfiles.conf > "$DEBIANDIR/tmpfiles.conf" -f <( echo "$SEDCOMMANDS" ) || ex
 chmod 644 "$DEBIANDIR/tmpfiles.conf"
 
 CARGO_FEATURES="$DB_TYPE"
-if [ "$OS_VERSION_NAME" = "bullseye" ]; then
+# Upstream removed OpenSSL (and the vendored_openssl feature) in favor of rustls/aws-lc-rs,
+# so only enable it for older refs that still define the feature.
+if [ "$OS_VERSION_NAME" = "bullseye" ] && grep -q '^vendored_openssl *=' "$SRC/Cargo.toml"; then
     echo "[INFO] Bullseye detected - enabling vendored_openssl for OpenSSL 3 compatibility"
     CARGO_FEATURES="$DB_TYPE,vendored_openssl"
 
